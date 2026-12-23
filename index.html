@@ -47,12 +47,28 @@ ul.list li:last-child{border-bottom:none}
 .box h3{margin:2px 0 8px;font-size:14px}
 .box ol,.box ul{margin:0;padding-left:20px}
 .box li{margin:5px 0;font-size:14px}
+.refresh{position:fixed;top:14px;right:14px;z-index:9;display:flex;align-items:center;gap:6px;
+background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 13px;cursor:pointer;
+font:13px -apple-system,"PingFang SC",system-ui,sans-serif;color:#33416b;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.refresh:hover{background:#f2f4f8}
+.refresh .ico{display:inline-block;transition:transform .5s}
+.refresh.spin .ico{transform:rotate(360deg)}
 footer{margin-top:26px;font-size:12px;color:var(--mute);line-height:1.9}
 code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:12px}
-</style></head><body><div class="wrap">
+</style></head><body>
+<button class="refresh" id="rf" title="重新拉取最新数据（生成于 2026-12-23 15:11）">
+  <span class="ico">⟳</span><span>刷新</span></button>
+<script>
+document.getElementById('rf').addEventListener('click',function(){
+  var b=this; b.classList.add('spin');
+  var u=location.pathname+'?t='+Date.now();
+  setTimeout(function(){location.replace(u);},180);
+});
+</script>
+<div class="wrap">
 <header>
   <h1>墨仔 · 学习现状</h1>
-  <div class="sub">初二（八上）· 目标 深外高中部 575+（A+ 线 574.5）· 页面生成于 2026-12-23 15:07</div>
+  <div class="sub">初二（八上）· 目标 深外高中部 575+（A+ 线 574.5）· 页面生成于 2026-12-23 15:11</div>
   <div class="kpi">
     <div><b>491</b><span>期中官方总分 / 660</span></div>
     <div><b>≈83 🔴</b><span>距 A+ 线缺口</span></div>
