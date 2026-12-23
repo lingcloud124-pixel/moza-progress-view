@@ -25,6 +25,9 @@ h2{font-size:16px;margin:26px 0 10px;padding-left:9px;border-left:4px solid var(
 .of{font-size:14px;color:var(--mute);font-weight:400}
 .meta{font-size:12.5px;color:var(--mute)}
 .meta2{font-size:12px;color:var(--mute);margin-top:4px}
+.th2{font-size:10.5px;font-weight:400;color:#8a93a3}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;
+padding:10px 14px;font-size:13px;color:#4a5160;line-height:1.75;margin-top:10px}
 .bar{height:7px;background:#eef0f4;border-radius:6px;overflow:hidden;margin:9px 0 0}
 .fill{height:100%;border-radius:6px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -56,7 +59,7 @@ font:13px -apple-system,"PingFang SC",system-ui,sans-serif;color:#33416b;box-sha
 footer{margin-top:26px;font-size:12px;color:var(--mute);line-height:1.9}
 code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:12px}
 </style></head><body>
-<button class="refresh" id="rf" title="重新拉取最新数据（生成于 2026-12-23 15:11）">
+<button class="refresh" id="rf" title="重新拉取最新数据（生成于 2026-12-23 15:20）">
   <span class="ico">⟳</span><span>刷新</span></button>
 <script>
 document.getElementById('rf').addEventListener('click',function(){
@@ -68,7 +71,7 @@ document.getElementById('rf').addEventListener('click',function(){
 <div class="wrap">
 <header>
   <h1>墨仔 · 学习现状</h1>
-  <div class="sub">初二（八上）· 目标 深外高中部 575+（A+ 线 574.5）· 页面生成于 2026-12-23 15:11</div>
+  <div class="sub">初二（八上）· 目标 深外高中部 575+（A+ 线 574.5）· 页面生成于 2026-12-23 15:20</div>
   <div class="kpi">
     <div><b>491</b><span>期中官方总分 / 660</span></div>
     <div><b>≈83 🔴</b><span>距 A+ 线缺口</span></div>
@@ -108,6 +111,13 @@ document.getElementById('rf').addEventListener('click',function(){
         <div class="meta2">90% 对 A+ 线 91%</div>
       </div></div>
 <div class="subrow"><span class="chip"><b>历史</b>无数据 · B+（41–51）</span><span class="chip"><b>道法</b>无数据 · A</span><span class="chip"><b>生物</b>无数据 · A</span><span class="chip"><b>地理</b>无数据 · A</span><span class="chip"><b>体育</b>无数据 · A</span></div>
+
+<h2>努力怎么算公平：随堂 vs 限时</h2>
+<table>
+<tr><th>科目</th><th>随堂正确率<br><span class="th2">作业·可查注释</span></th><th>官方/限时<br><span class="th2">统考整卷</span></th><th>差</th><th>累计留白</th><th>怎么读</th></tr>
+<tr><td>语文</td><td><b>84.1%</b></td><td>69/120 = 57%</td><td><b>+27</b></td><td>7 题次</td><td>随堂偏保守 → 真实水平被低估</td></tr><tr><td>数学</td><td><b>73.1%</b></td><td>60/100 = 60%</td><td><b>+13</b></td><td>19 题次</td><td>随堂偏保守 → 真实水平被低估</td></tr><tr><td>英语</td><td><b>83.0%</b></td><td>83/100 = 83%</td><td><b>+0</b></td><td>1 题次</td><td>两把尺子基本一致</td></tr><tr><td>物理</td><td><b>74.0%</b></td><td>63/70 = 90%</td><td><b>-16</b></td><td>6 题次</td><td>考场折损大 → 半途停笔/规范扣分</td></tr></table>
+<div class="note">作业分和考试分不是一回事：数学 +13、语文 +27 的随堂优势在限时整卷里全部蒸发；物理反过来，随堂低估了真实水平（+16）——同一份作业口径不能横向比。所以这张表把两者并排放，<b>不做平均、不拿作业分冒充成绩</b>；随堂分只用来判断“这一章会不会”，官方分用来判断“考场上拿得到几分”。<br>
+每次统考（月考/期末）进来后，上面“期中官方定位”整块换成新考试，旧的进历史曲线；KPI 与缺口全部重算。没有新统考时，官方分不动，靠第二列盯趋势。</div>
 
 <h2>随堂累计（作业批改口径，含变式与培训卷）</h2>
 <table><tr><th>科目</th><th>累计（对/总）</th><th>正确率</th><th>水位</th></tr><tr><td>语文</td><td>238/283</td>
