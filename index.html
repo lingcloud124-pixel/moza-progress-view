@@ -1,15 +1,19 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>墨仔学习现状 · 2026-12-23</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>小M · 学习现状</title>
 <style>
 :root{--ink:#1a1a1a;--mute:#6b7280;--line:#e6e8eb;--bg:#f7f8fa;--acc:#4c6ef5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-font:15px/1.65 -apple-system,"PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"PingFang SC",system-ui,sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
-header{background:linear-gradient(135deg,#1f2a44,#33416b);color:#fff;border-radius:16px;
-padding:22px 24px;margin-bottom:18px}
-header h1{margin:0 0 6px;font-size:22px;letter-spacing:.5px}
+.refresh{position:fixed;top:14px;right:14px;z-index:9;display:flex;align-items:center;gap:6px;
+background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 13px;cursor:pointer;font-size:13px;color:#33416b;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.refresh:hover{background:#f2f4f8}
+.refresh .ico{display:inline-block;transition:transform .5s}
+.refresh.spin .ico{transform:rotate(360deg)}
+header{background:linear-gradient(135deg,#1f2a44,#33416b);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:18px}
+header h1{margin:0 0 6px;font-size:22px}
 header .sub{opacity:.86;font-size:13.5px}
 .kpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
 .kpi div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;min-width:150px}
@@ -19,167 +23,105 @@ h2{font-size:16px;margin:26px 0 10px;padding-left:9px;border-left:4px solid var(
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .card-h{display:flex;justify-content:space-between;align-items:center}
-.cj{font-weight:600;font-size:15px}
-.lv{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:1px 9px}
+.cj{font-weight:600}
 .big{font-size:30px;font-weight:700;margin:6px 0 2px}
 .of{font-size:14px;color:var(--mute);font-weight:400}
 .meta{font-size:12.5px;color:var(--mute)}
-.meta2{font-size:12px;color:var(--mute);margin-top:4px}
-.th2{font-size:10.5px;font-weight:400;color:#8a93a3}
-.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;
-padding:10px 14px;font-size:13px;color:#4a5160;line-height:1.75;margin-top:10px}
 .bar{height:7px;background:#eef0f4;border-radius:6px;overflow:hidden;margin:9px 0 0}
-.fill{height:100%;border-radius:6px}
+.fill{height:100%}
+.subrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:13px;color:var(--mute)}
+.chip b{color:var(--ink);margin-right:6px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 td,th{padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}
 th{background:#f2f4f8;font-size:12.5px;color:var(--mute);font-weight:600}
 tr:last-child td{border-bottom:none}
+.th2{font-size:10.5px;font-weight:400;color:#8a93a3}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:13px;color:#4a5160;line-height:1.75;margin-top:10px}
 ul.list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px}
 ul.list li{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
 ul.list li:last-child{border-bottom:none}
-.dt{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12.5px;width:82px;flex:none}
+.dt{color:var(--mute);font-size:12.5px;width:82px;flex:none}
 .tag{font-size:11.5px;color:#3b5bdb;background:#edf2ff;border-radius:5px;padding:1px 7px;flex:none}
 .ti{flex:1 1 240px;min-width:0}
 .res{color:var(--mute);font-size:12.5px}
-.subrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 13px;font-size:13px;color:var(--mute)}
-.chip b{color:var(--ink);margin-right:6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 .box h3{margin:2px 0 8px;font-size:14px}
 .box ol,.box ul{margin:0;padding-left:20px}
 .box li{margin:5px 0;font-size:14px}
-.refresh{position:fixed;top:14px;right:14px;z-index:9;display:flex;align-items:center;gap:6px;
-background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 13px;cursor:pointer;
-font:13px -apple-system,"PingFang SC",system-ui,sans-serif;color:#33416b;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.refresh:hover{background:#f2f4f8}
-.refresh .ico{display:inline-block;transition:transform .5s}
-.refresh.spin .ico{transform:rotate(360deg)}
-footer{margin-top:26px;font-size:12px;color:var(--mute);line-height:1.9}
-code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:12px}
+footer{margin-top:26px;font-size:12px;color:var(--mute)}
+#dbg{display:none;margin-top:14px;font-size:12px;color:var(--mute);white-space:pre-wrap}
 </style></head><body>
-<button class="refresh" id="rf" title="重新拉取最新数据（生成于 2026-12-23 15:20）">
-  <span class="ico">⟳</span><span>刷新</span></button>
+<button class="refresh" id="rf" title="重新获取最新数据"><span class="ico">⟳</span><span>刷新</span></button>
+<div class="wrap"><div id="app"></div><div id="dbg"></div></div>
 <script>
-document.getElementById('rf').addEventListener('click',function(){
-  var b=this; b.classList.add('spin');
-  var u=location.pathname+'?t='+Date.now();
-  setTimeout(function(){location.replace(u);},180);
-});
-</script>
-<div class="wrap">
-<header>
-  <h1>墨仔 · 学习现状</h1>
-  <div class="sub">初二（八上）· 目标 深外高中部 575+（A+ 线 574.5）· 页面生成于 2026-12-23 15:20</div>
-  <div class="kpi">
-    <div><b>491</b><span>期中官方总分 / 660</span></div>
-    <div><b>≈83 🔴</b><span>距 A+ 线缺口</span></div>
-    <div><b>数学 / 语文</b><span>唯一两块短板（教材主科）</span></div>
-    <div><b>副科全 A</b><span>道法·生物·地理·体育已封顶</span></div>
-  </div>
-</header>
+const EMBED = {"生成时间": "2026-12-23 15:26", "目标": {"目标分": 575, "线": 574.5, "满分": 660.0}, "期中": {"日期": "11 月期中（官方）", "总分": 491.0, "缺口": 84}, "科目": [{"name": "数学", "score": 60.0, "full": 100.0, "line": 88.0}, {"name": "语文", "score": 69.0, "full": 120.0, "line": 96.0}, {"name": "英语", "score": 83.0, "full": 100.0, "line": 90.5}, {"name": "物理", "score": 63.0, "full": 70.0, "line": 63.5}, {"name": "历史", "score": null, "full": 70.0, "line": 60.0}, {"name": "道法", "score": null, "full": 50.0, "line": 42.0}, {"name": "生物", "score": null, "full": 50.0, "line": 47.0}, {"name": "地理", "score": null, "full": 50.0, "line": 42.0}, {"name": "体育", "score": null, "full": 50.0, "line": 50.0}, {"name": "总分", "score": 491.0, "full": 660.0, "line": 574.5}], "累计": [{"科目": "语文", "对": 238, "总": 283, "pct": 84.1}, {"科目": "数学", "对": 204, "总": 279, "pct": 73.1}, {"科目": "英语", "备注": "按考试口径", "pct": 71.2}, {"科目": "物理", "对": 97, "总": 131, "pct": 74.0}], "公平": [{"科目": "语文", "随堂": 84.1, "官方": 57, "官方分": 69.0, "满分": 120.0, "差": 27, "留白": 7, "读法": "作业分虚高：考场上写不完、扣规范分"}, {"科目": "数学", "随堂": 73.1, "官方": 60, "官方分": 60.0, "满分": 100.0, "差": 13, "留白": 19, "读法": "考场略低：限时熟练度不够"}, {"科目": "英语", "随堂": 71.2, "官方": 83, "官方分": 83.0, "满分": 100.0, "差": -12, "留白": 1, "读法": "作业分偏低：判得严、含超前内容，真实水平更高"}, {"科目": "物理", "随堂": 74.0, "官方": 90, "官方分": 63.0, "满分": 70.0, "差": -16, "留白": 6, "读法": "作业分偏低：判得严、含超前内容，真实水平更高"}], "最近": [{"日期": "2026-12-21", "科目": "语文", "标题": "语文《23 周亚夫军细柳》课堂本（文学常识+字词+全文翻译+内容理解+主旨）批改", "结果": "40点：✅37 ⚠️2 ❌1 ❓1 → 92.5%（37/40）；真留白 1 处（【作用】横线空）"}, {"日期": "2026-12-21", "科目": "数学", "标题": "数学《八下-11 §1.4 线段的垂直平分线》–22（北师大八下·第1课时，15题+", "结果": "16 题：✅13 ❌2 ️1 → 81.3%（13/16）；留白0〔妮妮自纠： 初判128°错，坐标复算116°正确，改✅〕"}, {"日期": "2026-12-21", "科目": "物理", "标题": "物理《培训·测试二样题1》（高中必修一超前：运动学+力与平衡，8页30题）批改（单通", "结果": "30 题：✅19 ❌10（其中留白3：//，家长确认不会做）⚠️1→ 63.3%（19/30）〔12-21 家长核图结算：(1)=6"}, {"日期": "2026-11-29", "科目": "语文", "标题": "语文《23 孟子三章》学案批改", "结果": "结果：约33个填空点，全对 ✅（0错）"}, {"日期": "2026-11-29", "科目": "数学", "标题": "数学§八下第一章第1课时《三角形内角和及AAS定理》批改", "结果": "结果：14题 ✅13 ❌1 = 92.9%（按大题号）"}, {"日期": "2026-11-29", "科目": "英语", "标题": "英语《时态练习》批改（过去完成时&过去将来时+综合时态）", "结果": "结果：53题 ✅50 ❌3 = 94.3%（按大题号）"}, {"日期": "2026-11-19", "科目": "语文", "标题": "语文期中官方成绩纠正（反馈表 = 最高证据）", "结果": ""}, {"日期": "2026-11-19", "科目": "语文", "标题": "语文《必刷题》-93 课内外古文联读（孟子）批改（第10-18题）", "结果": ""}], "错因": [{"科目": "数学", "说明": "求出结果不自检（过程对、抄进答案圈写错；或结论自相矛盾；x、y 写反；换算抄错数）", "最近": "2026-11-29"}, {"科目": "英语", "说明": "不看整句的时态：过去的语境里动词漏加 -d/-ed（也有该用现在时三单却改成过去时的）", "最近": "2026-11-29"}, {"科目": "语文", "说明": "// 三连", "最近": "2026-11-17"}, {"科目": "语文", "说明": "红岩人物/回忆录/监狱全挂", "最近": "2026-11-17"}, {"科目": "数学", "说明": "压轴写一半不落结论（9月\"写一半就停\"考场复现）", "最近": "2026-11-17"}, {"科目": "数学", "说明": "分类讨论漏支（", "最近": "2026-11-17"}, {"科目": "语文", "说明": "语基失分：近义词辨析、标点、表达方式等术语不准；11-06 起观察并入语段排序（期中 ，", "最近": "2026-11-06"}, {"科目": "语文", "说明": "加点词未写全 / 比喻本体喻体落实飘；有得分不满分", "最近": "2026-11-06"}], "本周": ["数学：订正那道求 BC 的题——最后一步 2/5 重新算，再把「A、P 都在 BC 的垂直平分线上，两点确定这条线」补进证明", "物理培训：冰车、轮胎两道大题补做（先画受力，再把拉力拆成水平和竖直两个分量，注意斜向上拉会让压力变小）", "语文：那道「为什么称真将军」用原文补两句；「作用」那条空线补写「使人物性格鲜明，突出治军严明」；以后动笔前把括号里的要求抄成两条"], "待家长": ["语文：翻译「军士吏被甲…持满」那句，有没有写「把弓拉满」", "数学：那道成都卷的答案写的是「4」还是「4√5/5」", "物理：冰车、轮胎两题补做后拍照回传，我按步骤判，不只看答案"], "判断": ["副科已经到顶，总分差的八十多分里数学、语文占大半——时间只该花在主科上", "平时作业分普遍比考试分高（数学 73 对 60、语文 84 对 69）：限时整卷才是真水位，平时练题要计时", "四个科目丢分的原因收敛成同一条：不是不会，是「问几样只写一样、要图不画、写一半停笔」——改这一个动作，四科同时涨分", "超前内容（八下数学、高中必修一物理）吸收得不错，难题基本全对；说明能力够，缺的是把会的写完写全"]};
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bar = (p,col)=>'<div class="bar"><div class="fill" style="width:'+Math.max(0,Math.min(100,p))+'%;background:'+col+'"></div></div>';
 
-<h2>期中官方定位（2026-11-19 · 最高证据）</h2>
-<div class="cards">
-      <div class="card">
-        <div class="card-h"><span class="cj">数学</span><span class="lv">B（&lt;65）</span></div>
-        <div class="big">60<span class="of">/100</span></div>
-        <div class="meta">A+线 88 · 缺口 ≈28 🔴</div>
-        <div class="bar"><div class="fill" style="width:60%;background:#c92a2a"></div></div>
-        <div class="meta2">60% 对 A+ 线 88%</div>
-      </div>
-      <div class="card">
-        <div class="card-h"><span class="cj">语文</span><span class="lv">B（&lt;80）</span></div>
-        <div class="big">69<span class="of">/120</span></div>
-        <div class="meta">A+线 96 · 缺口 ≈27 🔴</div>
-        <div class="bar"><div class="fill" style="width:57%;background:#c92a2a"></div></div>
-        <div class="meta2">57% 对 A+ 线 80%</div>
-      </div>
-      <div class="card">
-        <div class="card-h"><span class="cj">英语</span><span class="lv">B+（63.5–81.5）</span></div>
-        <div class="big">83<span class="of">/100</span></div>
-        <div class="meta">A+线 90.5 · 缺口 ≈7.5 🟡</div>
-        <div class="bar"><div class="fill" style="width:83%;background:#e8590c"></div></div>
-        <div class="meta2">83% 对 A+ 线 90%</div>
-      </div>
-      <div class="card">
-        <div class="card-h"><span class="cj">物理</span><span class="lv">A（56–63.5）</span></div>
-        <div class="big">63<span class="of">/70</span></div>
-        <div class="meta">A+线 63.5 · 缺口 ≈0.5 ✅</div>
-        <div class="bar"><div class="fill" style="width:90%;background:#e8590c"></div></div>
-        <div class="meta2">90% 对 A+ 线 91%</div>
-      </div></div>
-<div class="subrow"><span class="chip"><b>历史</b>无数据 · B+（41–51）</span><span class="chip"><b>道法</b>无数据 · A</span><span class="chip"><b>生物</b>无数据 · A</span><span class="chip"><b>地理</b>无数据 · A</span><span class="chip"><b>体育</b>无数据 · A</span></div>
+function render(d){
+  const t=d.目标, k=d.期中;
+  const cards=(d.科目||[]).filter(r=>['语文','数学','英语','物理'].indexOf(r.name)>=0).map(r=>{
+    const p=r.score/r.full*100, lp=r.line/r.full*100;
+    const col = p>=lp?'#2f9e44':(p>=lp-12?'#e8590c':'#c92a2a');
+    return '<div class="card"><div class="card-h"><span class="cj">'+esc(r.name)+'</span></div>'+
+    '<div class="big">'+r.score+'<span class="of">/'+r.full+'</span></div>'+
+    '<div class="meta">目标线 '+r.line+' · 还差 '+Math.round(r.line-r.score)+' 分</div>'+bar(p,col)+
+    '<div class="meta">'+Math.round(p)+'%（目标线 '+Math.round(lp)+'%）</div></div>';
+  }).join('');
+  const chips=(d.科目||[]).filter(r=>['语文','数学','英语','物理','总分'].indexOf(r.name)<0).map(r=>
+    '<span class="chip"><b>'+esc(r.name)+'</b>'+(r.score?r.score+'/'+r.full:'没作业数据')+'</span>').join('');
+  const fair=(d.公平||[]).map(r=>'<tr><td>'+esc(r.科目)+'</td><td><b>'+r.随堂+'%</b></td><td>'+
+    r.官方分+'/'+r.满分+' = '+r.官方+'%</td><td><b>'+(r.差>0?'+':'')+r.差+'</b></td><td>'+r.留白+
+    ' 题次</td><td>'+esc(r.读法)+'</td></tr>').join('');
+  const cum=(d.累计||[]).map(r=>'<tr><td>'+esc(r.科目)+'</td><td>'+(r.总?r.对+'/'+r.总:(r.备注||''))+
+    '</td><td><b>'+r.pct+'%</b></td><td>'+bar(r.pct,'#4c6ef5')+'</td></tr>').join('');
+  const rec=(d.最近||[]).map(r=>'<li><span class="dt">'+esc(r.日期)+'</span><span class="tag">'+esc(r.科目)+
+    '</span><span class="ti">'+esc(r.标题)+'</span><span class="res">'+esc(r.结果)+'</span></li>').join('');
+  const act=(d.错因||[]).map(a=>'<li><span class="tag">'+esc(a.科目)+'</span><span class="ti">'+esc(a.说明)+
+    '</span><span class="res">最近 '+esc(a.最近)+'</span></li>').join('');
+  const li = arr => (arr||[]).map(x=>'<li>'+esc(x)+'</li>').join('');
+  const sq = (d.公平||[]).filter(r=>r.差>0).map(r=>r.科目+' +'+r.差).join('、');
+  document.getElementById('app').innerHTML=
+  '<header><h1>小M · 学习现状</h1><div class="sub">初二（八上）· 目标高中 575+（目标线 '+t.线+
+  '）· 数据更新 '+esc(d.生成时间)+'</div><div class="kpi">'+
+  '<div><b>'+k.总分+'</b><span>'+esc(k.日期)+' 总分 / '+t.满分+'</span></div>'+
+  '<div><b>≈'+k.缺口+'</b><span>距目标线还差</span></div>'+
+  '<div><b>数学 / 语文</b><span>两个要补的主科</span></div>'+
+  '<div><b>副科都是 A</b><span>道法·生物·地理·体育已到顶</span></div></div></header>'+
+  '<h2>'+esc(k.日期)+'定位</h2><div class="cards">'+cards+'</div><div class="subrow">'+chips+'</div>'+
+  '<h2>努力怎么算公平：作业 vs 考试</h2><table><tr><th>科目</th><th>作业正确率<br><span class="th2">可查注释</span></th>'+
+  '<th>考试正确率<br><span class="th2">统考整卷</span></th><th>差</th><th>累计空题</th><th>怎么读</th></tr>'+fair+'</table>'+
+  '<div class="note">作业分和考试分不是一回事：'+sq+' 的作业优势在限时卷里蒸发，说明会做但考不出来；物理反过来，'+
+  '作业判得严（含超前内容），真实水平更高。<b>两把尺子并排看，不做平均，也不拿作业分当成绩。</b><br>'+
+  '考试分只在新的统考（月考/期末）出来时才变；平时看作业趋势，判断这一章到底会不会。</div>'+
+  '<h2>作业累计</h2><table><tr><th>科目</th><th>对/总</th><th>正确率</th><th>水位</th></tr>'+cum+'</table>'+
+  '<h2>最近批改</h2><ul class="list">'+rec+'</ul><h2>还在反复出错的地方</h2><ul class="list">'+act+'</ul>'+
+  '<div class="two"><div class="box"><h3>这周只盯这几件</h3><ol>'+li(d.本周)+'</ol></div>'+
+  '<div class="box"><h3>等你一句话</h3><ul>'+li(d.待家长)+'</ul></div></div>'+
+  '<h2>我的判断</h2><div class="box"><ul>'+li(d.判断)+'</ul></div>'+
+  '<footer>怎么算分：答对 ÷（答对＋答错＋答案对但方法不合要求）；一道题里任何一空错就算整题错；空着算错并单独统计；超前内容单列，不并进校内累计。</footer>';
+}
 
-<h2>努力怎么算公平：随堂 vs 限时</h2>
-<table>
-<tr><th>科目</th><th>随堂正确率<br><span class="th2">作业·可查注释</span></th><th>官方/限时<br><span class="th2">统考整卷</span></th><th>差</th><th>累计留白</th><th>怎么读</th></tr>
-<tr><td>语文</td><td><b>84.1%</b></td><td>69/120 = 57%</td><td><b>+27</b></td><td>7 题次</td><td>作业分虚高 → 考场半途停笔/规范扣分</td></tr><tr><td>数学</td><td><b>73.1%</b></td><td>60/100 = 60%</td><td><b>+13</b></td><td>19 题次</td><td>考场略低 → 限时熟练度不足</td></tr><tr><td>英语</td><td><b>83.0%</b></td><td>83/100 = 83%</td><td><b>+0</b></td><td>1 题次</td><td>两把尺子基本一致</td></tr><tr><td>物理</td><td><b>74.0%</b></td><td>63/70 = 90%</td><td><b>-16</b></td><td>6 题次</td><td>作业低估真实水平 → 判得严/内容超前</td></tr></table>
-<div class="note">作业分和考试分不是一回事：语文 +27、数学 +13 的随堂优势在限时整卷里蒸发，说明会做但考不出来；物理 −16 是作业判得严（含高中超前卷），真实水平比作业分高——同一个口径横向比会看错人。所以这张表把两者并排放，<b>不做平均、不拿作业分冒充成绩</b>；随堂分只用来判断“这一章会不会”，官方分用来判断“考场上拿得到几分”。<br>
-每次统考（月考/期末）进来后，上面“期中官方定位”整块换成新考试，旧的进历史曲线；KPI 与缺口全部重算。没有新统考时，官方分不动，靠第二列盯趋势。</div>
+function boot(d){ render(d); }
+boot(EMBED);
 
-<h2>随堂累计（作业批改口径，含变式与培训卷）</h2>
-<table><tr><th>科目</th><th>累计（对/总）</th><th>正确率</th><th>水位</th></tr><tr><td>语文</td><td>238/283</td>
-        <td><b>84.1%</b></td><td><div class="bar"><div class="fill" style="width:84%;background:#4c6ef5"></div></div></td></tr><tr><td>数学</td><td>204/279</td>
-        <td><b>73.1%</b></td><td><div class="bar"><div class="fill" style="width:73%;background:#4c6ef5"></div></div></td></tr><tr><td>英语</td><td>分值口径</td>
-        <td><b>83.0%</b></td><td><div class="bar"><div class="fill" style="width:83%;background:#4c6ef5"></div></div></td></tr><tr><td>物理</td><td>97/131</td>
-        <td><b>74.0%</b></td><td><div class="bar"><div class="fill" style="width:74%;background:#4c6ef5"></div></div></td></tr></table>
-
-<h2>最近批改</h2>
-<ul class="list"><li><span class="dt">2026-12-21</span><span class="tag">语文</span>
-        <span class="ti">语文《23 周亚夫军细柳》课堂本（文学常识+字词+全文翻译+内容理解+主旨）批改</span>
-        <span class="res">40点：✅37 ⚠️2 ❌1 ❓1 → 92.5%（37/40）；真留白 1 处（【作用】横线空）</span></li><li><span class="dt">2026-12-21</span><span class="tag">数学</span>
-        <span class="ti">数学《八下-11 §1.4 线段的垂直平分线》P21–22（北师大八下·第1课时…</span>
-        <span class="res">16 题：✅13 ❌2 ️1 → 81.3%（13/16）；留白0〔妮妮自纠：Q10 初判128°错，坐标复算116…</span></li><li><span class="dt">2026-12-21</span><span class="tag">物理</span>
-        <span class="ti">物理《培训·测试二样题1》（高中必修一超前：运动学+力与平衡，8页30题）批改（…</span>
-        <span class="res">30 题：✅19 ❌10（其中留白3：Q23/Q25/Q26，家长确认不会做）⚠️1（Q30）→ 63.3%（19/…</span></li><li><span class="dt">2026-11-29</span><span class="tag">语文</span>
-        <span class="ti">语文《23 孟子三章》学案批改</span>
-        <span class="res">结果：约33个填空点，全对 ✅（0错）</span></li><li><span class="dt">2026-11-29</span><span class="tag">数学</span>
-        <span class="ti">数学§八下第一章第1课时《三角形内角和及AAS定理》批改</span>
-        <span class="res">结果：14题 ✅13 ❌1 = 92.9%（按大题号）</span></li><li><span class="dt">2026-11-29</span><span class="tag">英语</span>
-        <span class="ti">英语《时态练习》批改（过去完成时&amp;过去将来时+综合时态）</span>
-        <span class="res">结果：53题 ✅50 ❌3 = 94.3%（按大题号）</span></li><li><span class="dt">2026-11-19</span><span class="tag">语文</span>
-        <span class="ti">语文期中官方成绩纠正（反馈表 = 最高证据）</span>
-        <span class="res"></span></li><li><span class="dt">2026-11-19</span><span class="tag">语文</span>
-        <span class="ti">语文《必刷题》P82-93 课内外古文联读（孟子）批改（第10-18题）</span>
-        <span class="res"></span></li></ul>
-
-<h2>活跃错因（🔴 未过关）</h2>
-<ul class="list"><li><span class="tag">数学</span><b>N</b>
-        <span class="ti">求出结果不自检（过程对、抄进答案圈写错；或结论自相矛盾；x、y 写反；换算抄错数…</span>
-        <span class="res">最近 2026-11-29 · 10（…10-28 P1…</span></li><li><span class="tag">英语</span><b>E6</b>
-        <span class="ti">不看整句的时态：过去的语境里动词漏加 -d/-ed（也有该用现在时三单却改成过去…</span>
-        <span class="res">最近 2026-11-29 · 8（+10-11；+11…</span></li><li><span class="tag">语文</span><b>审题（人称/对象/象征）</b>
-        <span class="ti">Q13/Q14/Q18 三连</span>
-        <span class="res">最近 2026-11-17 · 3</span></li><li><span class="tag">语文</span><b>名著细节</b>
-        <span class="ti">红岩人物/回忆录/监狱全挂</span>
-        <span class="res">最近 2026-11-17 · 3</span></li><li><span class="tag">数学</span><b>半途停笔</b>
-        <span class="ti">压轴写一半不落结论（9月&quot;写一半就停&quot;考场复现）</span>
-        <span class="res">最近 2026-11-17 · 1（期中 Q20(3)）</span></li><li><span class="tag">数学</span><b>Y漏解</b>
-        <span class="ti">分类讨论漏支（</span>
-        <span class="res">最近 2026-11-17 · =±2 只算一支）</span></li><li><span class="tag">语文</span><b>W2</b>
-        <span class="ti">语基失分：近义词辨析、标点、表达方式等术语不准；11-06 起观察并入语段排序（…</span>
-        <span class="res">最近 2026-11-06 · 4（语基旧计）+ 语段排…</span></li><li><span class="tag">语文</span><b>赏析要点不全（不单开 W）</b>
-        <span class="ti">加点词未写全 / 比喻本体喻体落实飘；有得分不满分</span>
-        <span class="res">最近 2026-11-06 · 1（期中 Q18）</span></li><li><span class="tag">语文</span><b>人物简评缺事迹（不单开 W）</b>
-        <span class="ti">两面框架有但空泛、缺具体史实、字数不够、搭配病句</span>
-        <span class="res">最近 2026-11-06 · 1（期中 Q22）</span></li><li><span class="tag">物理</span><b>P21</b>
-        <span class="ti">图象读数凭印象不计算（s-t、熔化图）</span>
-        <span class="res">最近 2026-11-04 · 2（期中 Q20、Q27…</span></li></ul>
-
-<div class="two">
-  <div class="box"><h3>本周只盯这几件</h3><ol><li>数学：订正 Q14（2×12/5 重算、补「A、P 都在 BC 中垂线上，两点定线」）——N 族+证明跳步</li><li>物理培训：Q23/Q25 补做（三步脚手架：画受力→正交分解→N=mg−Fsinθ）；Q26 听讲后订正</li><li>语文：4(1) 用原文补两句；4(2)【作用】补「使性格鲜明，突出治军严明」；以后动笔前把括号要求抄成①②两条</li><li>跨科只盯一个动作：交卷前逐题回读题干，把「要几样/要什么形式」打勾（P18/W5/E19/RR 同一病根）</li></ol></div>
-  <div class="box"><h3>等家长一句话</h3><ul><li>语文：翻译「军士吏被甲…持满」那句有没有写「把弓拉满」</li><li>数学：Q10 答案写的是「4」还是「4√5/5」</li><li>物理：Q23/Q25 补做后拍照回传，我按步骤判（不只对答案）</li></ul></div>
-</div>
-
-<h2>妮妮的判断</h2>
-<div class="box"><ul><li>副科已封顶，总分缺口 83 分里数学 28、语文 27 —— 战场只有主科，别在副科上再花时间</li><li>随堂分普遍高于统考分（数学 73% vs 60、语文 84% vs 78）：限时整卷+综合题才是真实水位，练题要计时</li><li>所有科目的失分主因已收敛成同一条：不是不会，是「问几样写一样、要图不画、写一半停笔」——改这一个动作，四科同时涨分</li><li>超前内容（八下数学、高中必修一物理）吸收良好，难题全对；说明能力不缺，缺的是把会的写完写全</li></ul></div>
-
-<footer>
-数据源：升学/深外高中部-目标与路线.md（期中官方表）、学习成果/各科作业成绩.md（累计）、
-各科学习记录（最近批改）、各科错因追踪（活跃错因）、现状附加信息.json（本周盯点/待确认）。<br>
-算法：正确率 = 对 ÷（对+错+⚠️），一题内任何一空错整题算错，❓不进分母；培训与超前卷单列，不并校内累计。<br>
-刷新：<code>python3 ~/Obsidian-Hermes/Research/墨仔学习档案/scripts/build_dashboard.py</code>
-</footer>
-</div></body></html>
+async function refresh(){
+  const b=document.getElementById('rf'), label=b.querySelector('span:last-child');
+  b.classList.add('spin');
+  try{
+    const r = await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    boot(await r.json());
+    label.textContent='已更新'; setTimeout(()=>label.textContent='刷新',1500);
+  }catch(e){ label.textContent='拿不到新数据'; }
+  b.classList.remove('spin');
+}
+document.getElementById('rf').addEventListener('click', refresh);
+if(location.search.indexOf('debug')>=0){
+  const dbg=document.getElementById('dbg'); dbg.style.display='block';
+  dbg.textContent='页面数据时间：'+EMBED.生成时间;
+}
+</script></body></html>
