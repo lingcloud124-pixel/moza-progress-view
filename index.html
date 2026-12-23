@@ -50,8 +50,8 @@ h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 15px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,30,60,.09);border-color:#d4dbf5}
-.card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
-.cj{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}
+.cj{font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none}
 .cj::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .big{font-size:34px;font-weight:780;line-height:1.15;margin:10px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
 .of{font-size:14px;color:var(--mute);font-weight:500;margin-left:3px;letter-spacing:0}
@@ -138,6 +138,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-si
   .card{padding:14px 13px 12px;border-radius:14px}
   .big{font-size:28px}
   .meta{font-size:11.5px}
+  .card-h .pill{display:none}
   .two{grid-template-columns:1fr}
   .charts{grid-template-columns:1fr}
   ul.list li{padding:11px 13px;gap:7px}
